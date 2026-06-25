@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-LAB</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#07111f;
+    color:white;
+    font-family:Segoe UI,sans-serif;
+    overflow-x:hidden;
+}
+
+/* Arka plan */
+
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-1;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:#4dc9ff;
+    border-radius:50%;
+    animation:blink 3s infinite;
+}
+
+@keyframes blink{
+    0%,100%{
+        opacity:.2;
+    }
+
+    50%{
+        opacity:1;
+    }
+}
+
+.circuit{
+    position:absolute;
+    background:#10304f;
+}
+
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.logoArea{
+    width:400px;
+    height:400px;
+    position:relative;
+}
+
+.labTitle{
+    margin-top:20px;
+    opacity:0;
+    transition:1s;
+}
+
+.labTitle h1{
+    color:#4dc9ff;
+    font-size:4rem;
+}
+
+.labTitle p{
+    text-align:center;
+    margin-top:10px;
+    color:#c8ddf2;
+}
+
+.show{
+    opacity:1;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background" id="background"></div>
+
+<section class="hero">
+
+<div class="logoArea" id="logoArea">
+
+</div>
+
+<div class="labTitle" id="labTitle">
+<h1>K-LAB</h1>
+<p>Hayal Et • Tasarla • Üret</p>
+</div>
+
+</section>
+
+<script>
+
+/* yıldızlar */
+
+const bg=document.getElementById("background");
+
+for(let i=0;i<120;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.left=Math.random()*100+"%";
+
+s.style.top=Math.random()*100+"%";
+
+s.style.animationDelay=Math.random()*3+"s";
+
+bg.appendChild(s);
+
+}
+
+/* devre çizgileri */
+
+for(let i=0;i<18;i++){
+
+let c=document.createElement("div");
+
+c.className="circuit";
+
+c.style.left=Math.random()*100+"%";
+
+c.style.top=Math.random()*100+"%";
+
+c.style.width=(50+Math.random()*150)+"px";
+
+c.style.height="2px";
+
+bg.appendChild(c);
+
+}
+
+</script>
+<!-- STICKMAN + K ANİMASYONU -->
+
+<style>
+#logoArea{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Stickman */
+.stickman{
+    position:absolute;
+    font-size:40px;
+    left:0;
+    top:50%;
+    transform:translateY(-50%);
+    animation:moveStick 3s forwards;
+}
+
+/* K çizgi */
+.k-svg{
+    width:300px;
+    height:300px;
+}
+
+.k-path{
+    fill:none;
+    stroke:#4dc9ff;
+    stroke-width:6;
+    stroke-linecap:round;
+    stroke-dasharray:600;
+    stroke-dashoffset:600;
+    animation:drawK 3s forwards;
+    animation-delay:1.5s;
+}
+
+@keyframes drawK{
+    to{
+        stroke-dashoffset:0;
+    }
+}
+
+/* stickman hareket */
+@keyframes moveStick{
+    0%{
+        left:-80px;
+        transform:translateY(-50%) rotate(0deg);
+    }
+    50%{
+        left:120px;
+    }
+    100%{
+        left:120px;
+    }
+}
+</style>
+
+<script>
+const logoArea = document.getElementById("logoArea");
+
+/* stickman */
+const sm = document.createElement("div");
+sm.className = "stickman";
+sm.innerHTML = "🧍‍♂️✏️";
+logoArea.appendChild(sm);
+
+/* K SVG */
+const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+svg.setAttribute("class","k-svg");
+svg.setAttribute("viewBox","0 0 200 200");
+
+svg.innerHTML = `
+<path class="k-path"
+d="M50 20 L50 180
+M50 100 L150 20
+M50 100 L160 180"/>
+`;
+
+logoArea.appendChild(svg);
+</script>
+<!-- PANEL + BUTON + IŞIK + AÇILIŞ -->
+
+<style>
+.panel{
+    position:absolute;
+    right:40px;
+    bottom:80px;
+    width:120px;
+    height:80px;
+    background:#0f2744;
+    border:2px solid #4dc9ff;
+    border-radius:10px;
+    opacity:0;
+    animation:showPanel 2s forwards;
+    animation-delay:2.5s;
+}
+
+@keyframes showPanel{
+    to{opacity:1;}
+}
+
+.button{
+    width:40px;
+    height:40px;
+    background:red;
+    border-radius:50%;
+    margin:20px auto;
+    cursor:pointer;
+    box-shadow:0 0 10px red;
+}
+
+.stickman2{
+    position:absolute;
+    font-size:40px;
+    animation:goPanel 3s forwards;
+    animation-delay:2s;
+}
+
+/* panel yürüyüş */
+@keyframes goPanel{
+    0%{left:120px; top:50%;}
+    100%{left:calc(100% - 120px); top:70%;}
+}
+
+/* ışık patlaması */
+.flash{
+    position:fixed;
+    width:0;
+    height:0;
+    top:50%;
+    left:50%;
+    background:#4dc9ff55;
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+}
+
+.flash.active{
+    animation:boom 1.2s forwards;
+}
+
+@keyframes boom{
+    0%{width:0;height:0;opacity:1;}
+    100%{width:1200px;height:1200px;opacity:0;}
+}
+
+/* K-LAB yazısı */
+.finalTitle{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    opacity:0;
+}
+
+.finalTitle h1{
+    font-size:5rem;
+    color:#4dc9ff;
+}
+
+.finalTitle.show{
+    animation:showText 2s forwards;
+}
+
+@keyframes showText{
+    to{opacity:1;}
+}
+</style>
+
+<script>
+
+const logoArea2 = document.getElementById("logoArea");
+
+/* yeni stickman */
+const sm2 = document.createElement("div");
+sm2.className = "stickman2";
+sm2.innerHTML = "🧍‍♂️";
+logoArea2.appendChild(sm2);
+
+/* panel */
+const panel = document.createElement("div");
+panel.className = "panel";
+
+panel.innerHTML = `
+<div class="button" onclick="activate()"></div>
+`;
+
+document.body.appendChild(panel);
+
+/* flash */
+const flash = document.createElement("div");
+flash.className = "flash";
+document.body.appendChild(flash);
+
+/* final text */
+const final = document.createElement("div");
+final.className = "finalTitle";
+final.innerHTML = `
+<h1>K-LAB</h1>
+<p>Hayal Et • Tasarla • Üret</p>
+`;
+
+document.body.appendChild(final);
+
+/* buton fonksiyonu */
+function activate(){
+
+flash.classList.add("active");
+
+final.classList.add("show");
+
+setTimeout(()=>{
+
+document.getElementById("labTitle").classList.add("show");
+
+},500);
+
+}
+
+</script>
+<!-- PROJE KARTLARI -->
+
+<style>
+
+.projects{
+    padding:100px 20px;
+    text-align:center;
+}
+
+.projects h2{
+    font-size:3rem;
+    color:#4dc9ff;
+    margin-bottom:40px;
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.card{
+    width:250px;
+    background:#0f2744;
+    border:1px solid #4dc9ff55;
+    border-radius:15px;
+    overflow:hidden;
+    transition:.3s;
+    opacity:0;
+    transform:translateY(60px);
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #4dc9ff55;
+}
+
+.card img{
+    width:100%;
+    height:140px;
+    object-fit:cover;
+}
+
+.card h3{
+    margin:10px;
+    color:#4dc9ff;
+}
+
+.card p{
+    margin:10px;
+    color:#cbd5e1;
+    font-size:14px;
+}
+
+.tag{
+    display:inline-block;
+    margin:10px;
+    padding:4px 8px;
+    font-size:12px;
+    border-radius:8px;
+    background:#4dc9ff22;
+    color:#4dc9ff;
+}
+
+</style>
+
+<section class="projects">
+
+<h2>🤖 Projeler</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Robot_arm.jpg">
+<h3>MAB-1</h3>
+<p>Mekanik yardımcı sistem prototipi.</p>
+<span class="tag">Geliştiriliyor</span>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Robot_spider.jpg">
+<h3>Örümcek Robot</h3>
+<p>ESP32 tabanlı mini keşif robotu.</p>
+<span class="tag">Aktif</span>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Robotic_hand.jpg">
+<h3>Holo Bileklik</h3>
+<p>Gelecek konsept giyilebilir teknoloji.</p>
+<span class="tag">Konsept</span>
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+/* kart animasyonu */
+const cards=document.querySelectorAll(".card");
+
+window.addEventListener("scroll",()=>{
+
+cards.forEach(c=>{
+
+let top=c.getBoundingClientRect().top;
+
+if(top<window.innerHeight-100){
+    c.classList.add("show");
+}
+
+});
+
+});
+
+</script>
+<!-- PROJELER BÖLÜMÜ -->
+
+<style>
+.projects{
+    padding:120px 20px;
+    text-align:center;
+}
+
+.projects h2{
+    font-size:3rem;
+    color:#4dc9ff;
+    margin-bottom:40px;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.card{
+    width:260px;
+    background:#0f2744;
+    border:1px solid #4dc9ff55;
+    border-radius:15px;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(60px);
+    transition:0.8s;
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px #4dc9ff66;
+}
+
+.card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+}
+
+.card h3{
+    color:#4dc9ff;
+    margin:10px;
+}
+
+.card p{
+    color:#cbd5e1;
+    margin:10px;
+    font-size:14px;
+}
+
+.tag{
+    display:inline-block;
+    margin:10px;
+    padding:4px 8px;
+    font-size:12px;
+    border-radius:8px;
+    background:#4dc9ff22;
+    color:#4dc9ff;
+}
+
+</style>
+
+<section class="projects">
+
+<h2>🤖 Projeler</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Robot_arm.jpg">
+<h3>MAB-1</h3>
+<p>Mekanik yardımcı bilek sistemi.</p>
+<span class="tag">Geliştiriliyor</span>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Robot_spider.jpg">
+<h3>Örümcek Robot</h3>
+<p>ESP32 tabanlı keşif robotu.</p>
+<span class="tag">Aktif</span>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Robotic_hand.jpg">
+<h3>Holo Bileklik</h3>
+<p>Gelecek konsept giyilebilir teknoloji.</p>
+<span class="tag">Konsept</span>
+</div>
+
+</div>
+
+</section>
+
+<script>
+/* kartları scroll ile göster */
+const cards=document.querySelectorAll(".card");
+
+window.addEventListener("scroll",()=>{
+
+cards.forEach(c=>{
+
+let top=c.getBoundingClientRect().top;
+
+if(top<window.innerHeight-80){
+    c.classList.add("show");
+}
+
+});
+
+});
+</script>
+<!-- K-BOT ASISTAN -->
+
+<style>
+
+/* bot butonu */
+#kbot{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:60px;
+    height:60px;
+    background:#0f2744;
+    border:2px solid #4dc9ff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    cursor:pointer;
+    box-shadow:0 0 15px #4dc9ff44;
+    z-index:999;
+}
+
+/* konuşma balonu */
+#bubble{
+    position:fixed;
+    bottom:90px;
+    right:20px;
+    background:#0f2744;
+    border:1px solid #4dc9ff55;
+    padding:10px 14px;
+    border-radius:10px;
+    max-width:200px;
+    font-size:14px;
+    display:none;
+    color:#cfe9ff;
+    z-index:999;
+}
+
+#bubble.show{
+    display:block;
+    animation:pop .3s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0.8);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+</style>
+
+<!-- BOT -->
+<div id="kbot">🤖</div>
+<div id="bubble"></div>
+
+<script>
+
+const bot=document.getElementById("kbot");
+const bubble=document.getElementById("bubble");
+
+const messages=[
+"Merhaba! K-LAB'a hoş geldin 😄",
+"MAB-1 projesi şu an geliştirme aşamasında 🤖",
+"Örümcek robot test ediliyor 🕷️",
+"Stickman şu an sistemi kuruyor ✏️",
+"Hayal et, tasarla, üret 🚀"
+];
+
+bot.addEventListener("click",()=>{
+
+let msg=messages[Math.floor(Math.random()*messages.length)];
+
+bubble.innerText=msg;
+bubble.classList.add("show");
+
+setTimeout(()=>{
+bubble.classList.remove("show");
+},3000);
+
+});
+
+</script>
+</body>
+</html>
